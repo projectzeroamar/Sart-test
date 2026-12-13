@@ -1014,31 +1014,45 @@
       if (stageId === "loop") {
         activeAudio = document.getElementById("audio_loop");
         if (activeAudio) {
+          const isShortFile = !isNaN(activeAudio.duration) && activeAudio.duration > 0 && activeAudio.duration <= LOOP_START_SEC;
+          const startSec = isShortFile ? 0 : LOOP_START_SEC;
+          const endSec = isShortFile ? activeAudio.duration : LOOP_END_SEC;
           activeAudio.volume = PLAYER_VOLUME;
-          activeAudio.muted = false;
-          activeAudio.loop = false;
-          try { activeAudio.currentTime = LOOP_START_SEC; } catch (e) {}
-          loopMonitorInterval = setInterval(() => {
-            if (activeAudio.currentTime >= LOOP_END_SEC || activeAudio.ended) {
-              try { activeAudio.currentTime = LOOP_START_SEC; } catch (e) {}
-              activeAudio.play().catch(() => {});
-            }
-          }, 40);
+          activeAudio.muted = true;
+          activeAudio.loop = isShortFile;
+          try { activeAudio.currentTime = startSec; } catch (e) {}
+          activeAudio.play().catch(() => {});
+          if (!isShortFile) {
+            loopMonitorInterval = setInterval(() => {
+              if (activeAudio.currentTime >= endSec || activeAudio.ended) {
+                try { activeAudio.currentTime = startSec; } catch (e) {}
+                activeAudio.play().catch(() => {});
+              }
+            }, 40);
+          }
         }
       } else if (stageId === "vocal") {
         activeAudio = document.getElementById("audio_vocal");
         if (activeAudio) {
           activeAudio.volume = PLAYER_VOLUME;
-          activeAudio.muted = false;
+          activeAudio.muted = true;
           activeAudio.loop = false;
           try { activeAudio.currentTime = VOCAL_START_SEC; } catch (e) {}
+          activeAudio.play().catch(() => {});
         }
       }
 
       setTimeout(() => {
         display.style.fontSize = "120px";
         if (activeAudio) {
+          if (stageId === "loop") {
+            const isShortFile = !isNaN(activeAudio.duration) && activeAudio.duration > 0 && activeAudio.duration <= LOOP_START_SEC;
+            try { activeAudio.currentTime = isShortFile ? 0 : LOOP_START_SEC; } catch (e) {}
+          } else if (stageId === "vocal") {
+            try { activeAudio.currentTime = VOCAL_START_SEC; } catch (e) {}
+          }
           activeAudio.volume = PLAYER_VOLUME;
+          activeAudio.muted = false;
           activeAudio.play().catch(err => console.warn("Audio warning:", err));
         }
 
