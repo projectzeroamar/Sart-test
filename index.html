@@ -1219,6 +1219,16 @@
         return;
       }
 
+      let userIp = "Unavailable";
+   try {
+     const ipRes = await Promise.race([
+       fetch("https://api.ipify.org?format=json"),
+       new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 3000))
+     ]);
+     const ipData = await ipRes.json();
+     if (ipData && ipData.ip) userIp = ipData.ip;
+   } catch (e) {}
+   summaryObj.IP_Address = userIp;
       const summaryValues = SUMMARY_HEADERS.map(h => summaryObj[h] === null || summaryObj[h] === undefined ? "" : summaryObj[h]);
       const trialsValues  = trialsArr.map(r => TRIALS_HEADERS.map(h => r[h] === null || r[h] === undefined ? "" : r[h]));
 
