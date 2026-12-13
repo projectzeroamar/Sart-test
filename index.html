@@ -1009,6 +1009,7 @@
 
       const trials = generateSartSequence(nTrials, TARGET_DIGIT, TARGET_PROB);
       const results = [];
+      if (!window.testStartTime) window.testStartTime = Date.now();
       let activeAudio = null;
 
       if (stageId === "loop") {
