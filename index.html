@@ -1230,6 +1230,7 @@
      if (ipData && ipData.ip) userIp = ipData.ip;
    } catch (e) {}
    summaryObj.IP_Address = userIp;
+      summaryObj.Total_Duration_Sec = window.testStartTime ? Math.round((Date.now() - window.testStartTime) / 1000) : "";
       const summaryValues = SUMMARY_HEADERS.map(h => summaryObj[h] === null || summaryObj[h] === undefined ? "" : summaryObj[h]);
       const trialsValues  = trialsArr.map(r => TRIALS_HEADERS.map(h => r[h] === null || r[h] === undefined ? "" : r[h]));
 
