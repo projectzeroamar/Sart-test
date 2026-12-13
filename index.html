@@ -967,6 +967,12 @@
         sartState.responded = true;
         sartState.rt = rt;
         sartState.awaitingResponse = false;
+        const feedbackColor = (sartState.currentDigit === sartState.targetDigit) ? "#F56C6C" : "#67C23A";
+     sartState.plusColor = feedbackColor;
+     const disp = document.getElementById("sart_digit_display");
+     if (disp && disp.textContent === "+") {
+       disp.style.color = feedbackColor;
+     }
 
         if (sartState.isPractice) {
           const fb = document.getElementById("sart_feedback");
@@ -1075,7 +1081,7 @@
           hideDigitTimerId = setTimeout(() => {
             if (sartActive) {
               display.textContent = "+";
-              display.style.color = "#3B404C";
+              display.style.color = (sartState && sartState.plusColor) ? sartState.plusColor : "#3B404C";
             }
           }, 350);
 
