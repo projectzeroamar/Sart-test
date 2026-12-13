@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمون توجه پایدار (SART)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #141517;
+      color: #E2E4E9;
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      direction: rtl;
+      margin: 0;
+      padding: 15px;
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+    .main-card {
+      max-width: 780px;
+      margin: 20px auto;
+      background-color: #1D1F23;
+      border: 1px solid #2E323A;
+      border-radius: 14px;
+      padding: 30px 35px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      text-align: right;
+    }
+    h2, h3, h4 {
+      color: #FFFFFF;
+      margin-top: 0;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: #A0A6B1;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .info-box {
+      background-color: #25282E;
+      border-right: 4px solid #5C9CE6;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+    .info-box ul {
+      margin: 6px 0;
+      padding-right: 20px;
+    }
+    .warn-box {
+      background-color: #2B231D;
+      border-right: 4px solid #E6A23C;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-size: 14px;
+      color: #F3D19E;
+    }
+    .error-box {
+      background-color: #2D1E21;
+      border-right: 4px solid #F56C6C;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-size: 14px;
+      color: #FAB6B6;
+    }
+    .success-box {
+      background-color: #1C2A21;
+      border-right: 4px solid #67C23A;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-size: 14px;
+      color: #C2E7B0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label.field-label {
+      display: block;
+      color: #DCE0E6;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      background-color: #262930;
+      color: #F0F2F5;
+      border: 1px solid #3C414C;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      text-align: right;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #5C9CE6;
+    }
+    .inline-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .option-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #DCE0E6;
+      font-size: 14px;
+    }
+    .option-label input[type="radio"],
+    .option-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #3A7BD5;
+      cursor: pointer;
+      margin: 0;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: #3A7BD5;
+      cursor: pointer;
+    }
+    .slider-val {
+      min-width: 34px;
+      text-align: center;
+      background-color: #262930;
+      border: 1px solid #3C414C;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 700;
+      color: #7BB3F0;
+    }
+    hr.divider {
+      border: none;
+      border-top: 1px solid #2E323A;
+      margin: 20px 0;
+    }
+    .btn-primary {
+      background-color: #3A7BD5;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 26px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #2E67B8;
+    }
+    .btn-primary:disabled {
+      background-color: #2D3748;
+      color: #8A93A2;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background-color: #32363F;
+      color: #E2E4E9;
+      border: 1px solid #4A505C;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #414652;
+      color: #FFFFFF;
+    }
+    .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .countdown-circle {
+      font-size: 42px;
+      font-weight: 700;
+      color: #5C9CE6;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .preload-bar {
+      width: 100%;
+      height: 8px;
+      background-color: #262930;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .preload-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #5C9CE6;
+      transition: width 0.3s ease;
+    }
+    .pid-badge {
+      font-size: 18px;
+      font-weight: 700;
+      color: #67C23A;
+      direction: ltr;
+      text-align: center;
+      background: #182026;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #2E3B33;
+      margin: 10px 0;
+    }
+
+    /* صفحه تمام‌صفحه اجرای آزمون SART */
+    #sart_stage_overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #121316;
+      z-index: 9999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      direction: rtl;
+    }
+    #sart_stage_header {
+      position: absolute;
+      top: 25px;
+      font-size: 16px;
+      color: #7D8594;
+    }
+    #sart_digit_display {
+      font-size: 120px;
+      font-weight: 700;
+      color: #ECEFF4;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arial', sans-serif;
+    }
+    #sart_feedback {
+      height: 36px;
+      font-size: 18px;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+    #sart_hint {
+      position: absolute;
+      bottom: 35px;
+      font-size: 14px;
+      color: #6B7280;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- فایل‌های صوتی آزمون (هم‌مسیر با index.html روی GitHub) -->
+  <audio id="audio_loop" src="loop.mp3" preload="auto" style="display:none;"></audio>
+  <audio id="audio_vocal" src="vocal.mp3" preload="auto" style="display:none;"></audio>
+
+  <!-- لایه تمام‌صفحه نمایش اعداد SART -->
+  <div id="sart_stage_overlay">
+    <div id="sart_stage_header"></div>
+    <div id="sart_digit_display"></div>
+    <div id="sart_feedback"></div>
+    <div id="sart_hint">برای همه اعداد کلید Space را بزنید | برای عدد ۳ هیچ کلیدی نزنید</div>
+  </div>
+
+  <div class="main-card">
+
+    <!-- صفحه مسدودسازی موبایل و تبلت -->
+    <div id="screen_mobile_block" class="hidden">
+      <h2>لطفاً با لپ‌تاپ یا رایانه وارد شوید</h2>
+      <div class="warn-box">
+        این آزمون برای ثبت دقیق زمان واکنش به کلید فیزیکی <b>Space</b> (فاصله) کیبورد نیاز دارد و روی گوشی موبایل یا تبلت اجرا نمی‌شود.
+      </div>
+      <p>لطفاً همین لینک را در مرورگر <b>لپ‌تاپ یا کامپیوتر</b> (ترجیحاً Chrome یا Edge) همراه با <b>هدفون</b> باز کنید.</p>
+    </div>
+
+    <!-- صفحه ۱: فرم رضایت‌نامه آگاهانه -->
+    <div id="screen_consent">
+      <h2>فرم رضایت‌نامه آگاهانه پژوهش</h2>
+      <p class="subtitle">پژوهش بررسی اثر شرایط شنیداری بر پایداری توجه دانشجویان (مبتنی بر اصول بیانیه هلسینکی)</p>
+
+      <div class="info-box">
+        <ul>
+          <li>این آزمون یک تکلیف شناختی ساده و غیرتهاجمی است و حدود <b>۸ تا ۹ دقیقه</b> زمان می‌برد.</li>
+          <li>شرکت شما کاملاً داوطلبانه است و در هر لحظه می‌توانید بدون هیچ پیامدی از ادامه آزمون انصراف دهید.</li>
+          <li>هیچ اطلاعات هویتی (نام، نام خانوادگی، شماره دانشجویی یا تماس) ثبت نمی‌شود و داده‌ها صرفاً با یک کد ناشناس ذخیره خواهند شد.</li>
+          <li>برای شرکت در آزمون، استفاده از <b>لپ‌تاپ/رایانه</b> و <b>هدفون</b> در محیطی آرام الزامی است.</li>
+          <li>لطفاً در طول مراحل آزمون از صفحه خارج نشوید و به پنجره یا تب دیگری نروید.</li>
+        </ul>
+      </div>
+
+      <!-- وضعیت بارگذاری اولیه فایل‌های صوتی -->
+      <div id="preload_status_box" class="info-box" style="border-right-color:#67C23A;">
+        <div id="preload_text">در حال آماده‌سازی و دانلود فایل‌های صوتی آزمون در حافظه مرورگر...</div>
+        <div class="preload-bar"><div id="preload_fill" class="preload-fill"></div></div>
+      </div>
+
+      <div class="form-group">
+        <label class="option-label">
+          <input type="checkbox" id="consent_check" />
+          <span>موارد بالا را مطالعه کردم و آگاهانه و داوطلبانه در این پژوهش شرکت می‌کنم.</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="consent_text">برای تأیید نهایی، عبارت «رضایت دارم» را در کادر زیر تایپ کنید:</label>
+        <input type="text" id="consent_text" placeholder="رضایت دارم" autocomplete="off" />
+      </div>
+
+      <div id="consent_error" class="warn-box hidden"></div>
+
+      <button type="button" id="btn_consent_next" class="btn-primary">ورود به پرسشنامه اولیه</button>
+    </div>
+
+    <!-- صفحه ۲: پرسشنامه اولیه -->
+    <div id="screen_questionnaire" class="hidden">
+      <h2>پرسشنامه اولیه</h2>
+      <p class="subtitle">لطفاً به سؤالات زیر با دقت پاسخ دهید. اطلاعات شما کاملاً محرمانه و بدون نام ثبت می‌شود.</p>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label" for="q_age">سن (سال):</label>
+          <input type="number" id="q_age" value="20" min="15" max="50" step="1" />
+        </div>
+        <div class="form-group">
+          <label class="field-label">جنسیت:</label>
+          <div class="inline-options">
+            <label class="option-label"><input type="radio" name="q_gender" value="Female" checked /> دختر</label>
+            <label class="option-label"><input type="radio" name="q_gender" value="Male" /> پسر</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label" for="q_sleep">میزان خواب شب گذشته (ساعت):</label>
+          <input type="number" id="q_sleep" value="7" min="0" max="24" step="0.5" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="q_short_video">میانگین تماشای روزانه ویدیوهای کوتاه (ریلز/تیک‌تاک/شورتس) در هفته گذشته (ساعت):</label>
+          <input type="number" id="q_short_video" value="1.5" min="0" max="24" step="0.25" />
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label">آیا سابقه ساز زدن یا آموزش موسیقی دارید؟</label>
+          <div class="inline-options">
+            <label class="option-label"><input type="radio" name="q_music_exp" value="No" checked /> خیر</label>
+            <label class="option-label"><input type="radio" name="q_music_exp" value="Yes" /> بله</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="q_music_years">تعداد سال‌های تجربه نوازندگی (اگر ندارید ۰ بگذارید):</label>
+          <input type="number" id="q_music_years" value="0" min="0" max="25" step="0.5" />
+        </div>
+      </div>
+
+      <div class="info-box">
+        <b>راهنمای نوع گوش موسیقایی: </b>
+        «گوش مطلق» یعنی فرد می‌تواند نام دقیق هر نت را بدون شنیدن نت مرجع تشخیص دهد. «گوش نسبی» یعنی فرد می‌تواند فاصله و هماهنگی بین نت‌ها یا فالش بودن صدا را تشخیص دهد.
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">نوع گوش موسیقایی خود را کدام مورد می‌دانید؟</label>
+        <div class="inline-options">
+          <label class="option-label"><input type="radio" name="q_musical_ear" value="Relative" checked /> گوش نسبی</label>
+          <label class="option-label"><input type="radio" name="q_musical_ear" value="Absolute" /> گوش مطلق</label>
+          <label class="option-label"><input type="radio" name="q_musical_ear" value="None_Unsure" /> مطمئن نیستم / هیچ‌کدام</label>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label" for="q_alertness">میزان هوشیاری فعلی شما (۱ = بسیار خواب‌آلود تا ۵ = کاملاً هوشیار):</label>
+          <div class="slider-wrap">
+            <input type="range" id="q_alertness" min="1" max="5" step="1" value="4" />
+            <span class="slider-val" id="val_alertness">4</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="q_stress">میزان مشغله ذهنی و استرس فعلی شما (۱ = بسیار کم تا ۵ = بسیار زیاد):</label>
+          <div class="slider-wrap">
+            <input type="range" id="q_stress" min="1" max="5" step="1" value="2" />
+            <span class="slider-val" id="val_stress">2</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <h4>بررسی معیارهای سلامت پایه</h4>
+      <div class="form-group">
+        <label class="field-label">آیا بینایی سالم (یا اصلاح‌شده با عینک/لنز) و شنوایی طبیعی دارید؟</label>
+        <div class="inline-options">
+          <label class="option-label"><input type="radio" name="q_vision_hearing" value="Yes" checked /> بله</label>
+          <label class="option-label"><input type="radio" name="q_vision_hearing" value="No" /> خیر</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">آیا سابقه اختلال توجه (مانند ADHD)، بیماری عصبی یا مصرف داروهای خواب‌آور/آرام‌بخش دارید؟</label>
+        <div class="inline-options">
+          <label class="option-label"><input type="radio" name="q_neuro_med" value="No" checked /> خیر</label>
+          <label class="option-label"><input type="radio" name="q_neuro_med" value="Yes" /> بله</label>
+        </div>
+      </div>
+
+      <div id="q_error" class="warn-box hidden"></div>
+
+      <button type="button" id="btn_q_next" class="btn-primary">ادامه به تست کالیبراسیون صدا</button>
+    </div>
+
+    <!-- صفحه ۳: تست هوشمند کالیبراسیون صدا و هدفون -->
+    <div id="screen_calibration" class="hidden">
+      <h2>تست کالیبراسیون صدا و هدفون</h2>
+      <div class="info-box">
+        <p style="margin-top:0;">۱. لطفاً حتماً از <b>هدفون یا هندزفری</b> استفاده کنید.</p>
+        <p>۲. صدای پخش‌کننده برنامه به‌صورت خودکار روی <b>۶۵٪</b> قفل شده است. لطفاً ولوم سیستم خود را روی سطح راحت و استاندارد (در حد مکالمه معمولی، حدود ۶۰ تا ۶۵ دسی‌بل) تنظیم کنید.</p>
+        <p style="margin-bottom:0;">۳. روی دکمه زیر کلیک کنید؛ چند بوق کوتاه پخش می‌شود. تعداد بوق‌هایی را که می‌شنوید دقیقاً انتخاب کنید و تا پایان آزمون ولوم دستگاه را تغییر ندهید.</p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:16px;">
+        <button type="button" id="btn_play_calib" class="btn-secondary">پخش صدای تست هدفون و ولوم</button>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">چند بار صدای بوق تست را شنیدید؟</label>
+        <div class="inline-options">
+          <label class="option-label"><input type="radio" name="calib_answer" value="2" /> ۲ بار</label>
+          <label class="option-label"><input type="radio" name="calib_answer" value="3" /> ۳ بار</label>
+          <label class="option-label"><input type="radio" name="calib_answer" value="4" /> ۴ بار</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="option-label">
+          <input type="checkbox" id="calib_ok" />
+          <span>هدفون را روی گوش گذاشته‌ام، صدا را واضح شنیدم و تا پایان آزمون ولوم دستگاه را تغییر نمی‌دهم.</span>
+        </label>
+      </div>
+
+      <div id="calib_error" class="warn-box hidden"></div>
+
+      <button type="button" id="btn_calib_next" class="btn-primary">تأیید و ادامه به راهنمای آزمون</button>
+    </div>
+
+    <!-- صفحه ۴: راهنمای آزمون و شروع تمرین -->
+    <div id="screen_intro_practice" class="hidden">
+      <h2>راهنمای آزمون توجه پایدار (SART)</h2>
+      <div class="info-box">
+        <p style="margin-top:0;">در این آزمون، هر یک ثانیه یک عدد بین <b>۱ تا ۹</b> روی صفحه ظاهر می‌شود:</p>
+        <ul>
+          <li><b>برای همه اعداد (۱، ۲، ۴، ۵، ۶، ۷، ۸، ۹): </b>در سریع‌ترین زمان ممکن کلید فاصله (<code>Space</code>) را بزنید.</li>
+          <li><b>فقط وقتی عدد ۳ ظاهر شد: </b>هیچ کلیدی نزنید و صبر کنید تا عدد بعدی بیاید.</li>
+        </ul>
+        <p style="margin-bottom:0;">ابتدا یک مرحله تمرین کوتاه (۱۵ ثانیه) در سکوت انجام می‌دهید تا با سرعت و کلید آزمون آشنا شوید. صفحه در طول آزمون تمام‌صفحه می‌شود.</p>
+      </div>
+      <button type="button" id="btn_start_practice" class="btn-primary">شروع مرحله تمرین (۱۵ ثانیه)</button>
+    </div>
+
+    <!-- صفحه ۵: مقدمه مرحله اول (سکوت) -->
+    <div id="screen_intro_silence" class="hidden">
+      <h2>مرحله اول: آزمون در سکوت</h2>
+      <div class="info-box">
+        <p style="margin-top:0;">مرحله تمرین به پایان رسید. از این به بعد بازخورد درست/غلط نمایش داده نمی‌شود.</p>
+        <p id="silence_duration_text">مرحله اول به مدت ۲ دقیقه و نیم (۱۵۰ ثانیه) و در سکوت کامل اجرا می‌شود.</p>
+        <p style="margin-bottom:0;">همچنان برای همه اعداد کلید <code>Space</code> را بزنید و فقط برای عدد <b>۳</b> دست نگه دارید. لطفاً تا پایان مرحله از صفحه خارج نشوید.</p>
+      </div>
+      <button type="button" id="btn_start_silence" class="btn-primary">شروع مرحله اول (سکوت)</button>
+    </div>
+
+    <!-- صفحه ۶: استراحت پس از مرحله اول (سکوت) -->
+    <div id="screen_rest_silence" class="hidden">
+      <h2>استراحت کوتاه و ثبت خستگی (پایان مرحله اول)</h2>
+      <p>لطفاً چشمان خود را کمی استراحت دهید و میزان خستگی ذهنی فعلی خود را مشخص کنید:</p>
+      <div class="countdown-circle" id="timer_silence">۱۵ ثانیه</div>
+      <div class="form-group">
+        <label class="field-label" for="fatigue_silence">میزان خستگی ذهنی شما پس از مرحله سکوت (۱ = اصلاً خسته نیستم تا ۵ = بسیار خسته):</label>
+        <div class="slider-wrap">
+          <input type="range" id="fatigue_silence" min="1" max="5" step="1" value="2" />
+          <span class="slider-val" id="val_fatigue_silence">2</span>
+        </div>
+      </div>
+      <button type="button" id="btn_start_loop" class="btn-primary" disabled>لطفاً تا پایان استراحت صبر کنید...</button>
+    </div>
+
+    <!-- صفحه ۷: استراحت پس از مرحله دوم (لوپ بی‌کلام) -->
+    <div id="screen_rest_loop" class="hidden">
+      <h2>استراحت کوتاه و ثبت خستگی (پایان مرحله دوم)</h2>
+      <p>مرحله لوپ بی‌کلام به پایان رسید. لطفاً میزان خستگی ذهنی فعلی خود را ثبت کنید:</p>
+      <div class="countdown-circle" id="timer_loop">۱۵ ثانیه</div>
+      <div class="form-group">
+        <label class="field-label" for="fatigue_loop">میزان خستگی ذهنی شما پس از مرحله لوپ بی‌کلام (۱ تا ۵):</label>
+        <div class="slider-wrap">
+          <input type="range" id="fatigue_loop" min="1" max="5" step="1" value="3" />
+          <span class="slider-val" id="val_fatigue_loop">3</span>
+        </div>
+      </div>
+      <button type="button" id="btn_start_vocal" class="btn-primary" disabled>لطفاً تا پایان استراحت صبر کنید...</button>
+    </div>
+
+    <!-- صفحه ۸: پایان مراحل و پرسش کنترلی صدا -->
+    <div id="screen_post_control" class="hidden">
+      <h2>پایان مراحل آزمون و پرسش کنترلی</h2>
+      <p>خسته نباشید! هر سه مرحله آزمون با موفقیت تمام شد. لطفاً دو سؤال نهایی را صادقانه پاسخ دهید:</p>
+      <div class="countdown-circle" id="timer_vocal">۱۵ ثانیه</div>
+
+      <div class="form-group">
+        <label class="field-label" for="fatigue_vocal">۱. میزان خستگی ذهنی شما پس از مرحله موسیقی باکلام (۱ تا ۵):</label>
+        <div class="slider-wrap">
+          <input type="range" id="fatigue_vocal" min="1" max="5" step="1" value="3" />
+          <span class="slider-val" id="val_fatigue_vocal">3</span>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="form-group">
+        <label class="field-label">۲. آیا در طول مراحل موسیقی، صدا را از طریق هدفون به‌طور واضح شنیدید و ولوم دستگاه را قطع یا تغییر ندادید؟</label>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+          <label class="option-label">
+            <input type="radio" name="q_audio_control" value="Valid" checked />
+            <span>بله، با هدفون شنیدم و ولوم را تغییر ندادم / قطع نکردم</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="q_audio_control" value="Invalid" />
+            <span>خیر، صدا قطع بود یا ولوم را تغییر دادم / بدون هدفون بودم</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" id="btn_finish_all" class="btn-primary" disabled>لطفاً تا پایان استراحت صبر کنید...</button>
+    </div>
+
+    <!-- صفحه ۹: ثبت نهایی و دانلود پشتیبان -->
+    <div id="screen_done" class="hidden">
+      <h2>سپاس از مشارکت ارزشمند شما!</h2>
+      <p>کد ناشناس شرکت‌کننده شما:</p>
+      <div class="pid-badge" id="final_pid_display"></div>
+
+      <div id="upload_status_box" class="info-box">
+        در حال ارسال خودکار داده‌ها به سامانه پژوهش... لطفاً تا مشاهده پیام تأیید صفحه را نبندید.
+      </div>
+
+      <div class="info-box">
+        برای اطمینان بیشتر (یا در صورت درخواست پژوهشگر)، می‌توانید هر دو فایل خروجی خود را با دکمه‌های زیر دانلود کنید:
+        <div class="btn-row">
+          <button type="button" id="btn_dl_summary" class="btn-secondary">دانلود فایل خلاصه (summary_data.csv)</button>
+          <button type="button" id="btn_dl_trials" class="btn-secondary">دانلود فایل تک‌تک کلیک‌ها (trials_data.csv)</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // تنظیمات اصلی پژوهشگر (فقط خط GOOGLE_SCRIPT_URL را جایگزین کنید)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwA61kOF-f6zMFz0gxSLfhK65HOgd_YfbDye-FjhVNygfv7oaKWTEQQma_6hCaZI51J0w/exec";
+
+    // برای تست سریع (۱۰ ثانیه به جای ۱۵۰ ثانیه)، این مقدار را true بگذارید.
+    // برای ارسال لینک به شرکت‌کنندگان واقعی، حتماً false باشد!
+    const TEST_MODE = false;
+
+    const STAGE_TRIALS    = TEST_MODE ? 10 : 150;  // 150 ثانیه = 2.5 دقیقه
+    const PRACTICE_TRIALS = TEST_MODE ? 6  : 15;   // 15 ثانیه تمرین
+    const REST_SECONDS    = TEST_MODE ? 3  : 15;   // 15 ثانیه استراحت اجباری
+    const TARGET_DIGIT    = 3;
+    const TARGET_PROB     = 0.15;                  // احتمال 15 درصد برای عدد 3
+    const PLAYER_VOLUME   = 0.65;                  // قفل صدای پخش‌کننده روی 65 درصد
+
+    // تنظیم زمان فایل‌های صوتی (Tailwhip):
+    // لوپ بی‌کلام: تکرار بازه 20 ثانیه‌ای از ثانیه 45 تا 65
+    // باکلام پیوسته: شروع پخش پیوسته از ثانیه 15 (به مدت 150 ثانیه)
+    const LOOP_START_SEC  = 45;
+    const LOOP_END_SEC    = 65;
+    const VOCAL_START_SEC = 15;
+
+    const LOOP_FILE_LABEL  = "loop.mp3 (45s-65s)";
+    const VOCAL_FILE_LABEL = "vocal.mp3 (from 15s)";
+
+    // =========================================================================
+    // متغیرهای وضعیت برنامه
+    // =========================================================================
+    let participantId = "";
+    let demoData = {};
+    let trialsByStage = {};
+    let metricsByStage = {};
+    let fatigueData = { silence: null, loop: null, vocal: null };
+    let finalSummaryRow = null;
+    let finalTrialsRows = [];
+
+    // رصد کیفیت اجرای آنلاین
+    let tabSwitchesCount = 0;
+    let fullscreenExitsCount = 0;
+    let isMonitoringMainStage = false;
+
+    // کالیبراسیون صدا
+    let audioCtx = null;
+    let expectedBeepCount = null;
+    let calibPlayedOnce = false;
+    let calibAttempts = 0;
+    let audioPreloaded = { loop: false, vocal: false };
+
+    // وضعیت لحظه‌ای اجرای SART
+    let sartActive = false;
+    let sartState = null;
+    let loopMonitorInterval = null;
+    let trialTimerId = null;
+    let hideDigitTimerId = null;
+
+    // =========================================================================
+    // توابع کمکی
+    // =========================================================================
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function formatTimestamp(d) {
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " +
+             pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+    }
+
+    function generateParticipantId() {
+      const now = new Date();
+      const stamp = now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + "_" +
+                    pad2(now.getHours()) + pad2(now.getMinutes()) + pad2(now.getSeconds());
+      const rnd = Math.floor(100 + Math.random() * 900);
+      return "P_" + stamp + "_" + rnd;
+    }
+
+    function normalizeFa(str) {
+      return String(str || "")
+        .trim()
+        .replace(/\u064a/g, "\u06cc") // ي -> ی
+        .replace(/\u0643/g, "\u06a9") // ك -> ک
+        .replace(/\s+/g, " ");
+    }
+
+    function showScreen(screenId) {
+      const screens = [
+        "screen_mobile_block", "screen_consent", "screen_questionnaire",
+        "screen_calibration", "screen_intro_practice", "screen_intro_silence",
+        "screen_rest_silence", "screen_rest_loop", "screen_post_control", "screen_done"
+      ];
+      screens.forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(screenId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function isMobileOrTablet() {
+      const ua = navigator.userAgent || "";
+      const mobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua);
+      const coarseOnly = window.matchMedia && window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(pointer: fine)").matches;
+      const verySmall = window.innerWidth < 700;
+      return mobileUA || (coarseOnly && verySmall);
+    }
+
+    function requestSafeFullscreen() {
+      try {
+        const el = document.documentElement;
+        if (!document.fullscreenElement) {
+          if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    function exitSafeFullscreen() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    // رصد مخفی عوض کردن تب و خروج از تمام‌صفحه در مراحل اصلی (بدون شمارش تکراری)
+    let lastSwitchTime = 0;
+    function recordTabSwitch() {
+      const now = Date.now();
+      if (isMonitoringMainStage && (now - lastSwitchTime > 800)) {
+        tabSwitchesCount++;
+        lastSwitchTime = now;
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) recordTabSwitch();
+    });
+    window.addEventListener("blur", () => {
+      recordTabSwitch();
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (isMonitoringMainStage && !document.fullscreenElement) {
+        fullscreenExitsCount++;
+      }
+    });
+
+    // =========================================================================
+    // بارگذاری و قفل کردن فایل‌های صوتی
+    // =========================================================================
+    function initAudioPreload() {
+      const loopEl  = document.getElementById("audio_loop");
+      const vocalEl = document.getElementById("audio_vocal");
+      const fillEl  = document.getElementById("preload_fill");
+      const textEl  = document.getElementById("preload_text");
+
+      [loopEl, vocalEl].forEach(el => {
+        el.volume = PLAYER_VOLUME;
+        el.addEventListener("volumechange", () => {
+          if (Math.abs(el.volume - PLAYER_VOLUME) > 0.01) {
+            el.volume = PLAYER_VOLUME;
+          }
+        });
+      });
+
+      function updateProgress() {
+        const count = (audioPreloaded.loop ? 1 : 0) + (audioPreloaded.vocal ? 1 : 0);
+        const pct = count === 0 ? 20 : count === 1 ? 65 : 100;
+        fillEl.style.width = pct + "%";
+        if (count === 2) {
+          textEl.textContent = "فایل‌های صوتی آزمون با موفقیت آماده شدند.";
+          fillEl.style.backgroundColor = "#67C23A";
+        }
+      }
+
+      updateProgress();
+
+      loopEl.addEventListener("canplaythrough", () => { audioPreloaded.loop = true; updateProgress(); }, { once: true });
+      vocalEl.addEventListener("canplaythrough", () => { audioPreloaded.vocal = true; updateProgress(); }, { once: true });
+      loopEl.addEventListener("loadeddata", () => { audioPreloaded.loop = true; updateProgress(); }, { once: true });
+      vocalEl.addEventListener("loadeddata", () => { audioPreloaded.vocal = true; updateProgress(); }, { once: true });
+
+      loopEl.addEventListener("error", () => {
+        textEl.textContent = "خطا در بارگذاری loop.mp3 — لطفاً اینترنت خود را بررسی کرده و صفحه را رفرش کنید.";
+        fillEl.style.backgroundColor = "#F56C6C";
+      });
+      vocalEl.addEventListener("error", () => {
+        textEl.textContent = "خطا در بارگذاری vocal.mp3 — لطفاً اینترنت خود را بررسی کرده و صفحه را رفرش کنید.";
+        fillEl.style.backgroundColor = "#F56C6C";
+      });
+
+      loopEl.load();
+      vocalEl.load();
+    }
+
+    function unlockAudioElements() {
+      ["audio_loop", "audio_vocal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.muted = true;
+          el.volume = PLAYER_VOLUME;
+          const p = el.play();
+          if (p !== undefined) {
+            p.then(() => {
+              el.pause();
+              el.currentTime = 0;
+              el.muted = false;
+            }).catch(() => {
+              el.muted = false;
+            });
+          }
+        }
+      });
+    }
+
+    function stopAllAudio() {
+      if (loopMonitorInterval) {
+        clearInterval(loopMonitorInterval);
+        loopMonitorInterval = null;
+      }
+      ["audio_loop", "audio_vocal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.pause();
+          el.currentTime = 0;
+        }
+      });
+    }
+
+    // پخش بوق تست کالیبراسیون (تعداد تصادفی 2، 3 یا 4 بوق)
+    function playCalibrationBeeps() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const options = [2, 3, 4];
+        expectedBeepCount = options[Math.floor(Math.random() * options.length)];
+        calibPlayedOnce = true;
+
+        const btn = document.getElementById("btn_play_calib");
+        btn.disabled = true;
+        btn.textContent = "در حال پخش صدای تست...";
+
+        const now = audioCtx.currentTime + 0.1;
+        for (let i = 0; i < expectedBeepCount; i++) {
+          const t0 = now + i * 0.55;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.3);
+        }
+
+        unlockAudioElements();
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = "پخش مجدد صدای تست";
+        }, expectedBeepCount * 550 + 350);
+      } catch (e) {
+        alert("خطا در پخش صدا. لطفاً از فعال بودن صدای مرورگر مطمئن شوید.");
+      }
+    }
+
+    // =========================================================================
+    // تولید توالی اعداد SART (دقیقاً مشابه کد R: 15% عدد 3، متعادل در دو نیمه، بدون تکرار متوالی 3)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateSartSequence(nTrials, targetDigit = TARGET_DIGIT, targetProb = TARGET_PROB) {
+      const nonTargets = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => d !== targetDigit);
+
+      function makeHalf(m, kTargets) {
+        let best = [];
+        for (let attempt = 0; attempt < 50; attempt++) {
+          const vals = [];
+          for (let i = 0; i < kTargets; i++) vals.push(targetDigit);
+          for (let i = 0; i < m - kTargets; i++) {
+            vals.push(nonTargets[Math.floor(Math.random() * nonTargets.length)]);
+          }
+          const shuffled = shuffleArray(vals);
+          best = shuffled;
+          let hasConsecutive = false;
+          for (let i = 1; i < shuffled.length; i++) {
+            if (shuffled[i] === targetDigit && shuffled[i - 1] === targetDigit) {
+              hasConsecutive = true;
+              break;
+            }
+          }
+          if (!hasConsecutive) return shuffled;
+        }
+        return best;
+      }
+
+      if (nTrials < 20) {
+        const k = Math.max(1, Math.round(nTrials * targetProb));
+        return makeHalf(nTrials, k);
+      }
+
+      const half1N = Math.floor(nTrials / 2);
+      const half2N = nTrials - half1N;
+      const totalTargets = Math.round(nTrials * targetProb);
+      const k1 = Math.floor(totalTargets / 2);
+      const k2 = totalTargets - k1;
+
+      return makeHalf(half1N, k1).concat(makeHalf(half2N, k2));
+    }
+
+    // =========================================================================
+    // محاسبه شاخص‌های آماری (دقیقاً مطابق تابع compute_stage_metrics در R)
+    // =========================================================================
+    function computeStageMetrics(trials) {
+      function calcSubset(sub) {
+        const go = sub.filter(r => r.Is_Target === 0);
+        const nogo = sub.filter(r => r.Is_Target === 1);
+        const validRt = go
+          .filter(r => r.Responded === 1 && r.RT_ms !== null && r.RT_ms >= 100)
+          .map(r => r.RT_ms);
+
+        let meanRt = "";
+        let sdRt = "";
+        if (validRt.length > 0) {
+          const mean = validRt.reduce((a, b) => a + b, 0) / validRt.length;
+          meanRt = Number(mean.toFixed(2));
+          if (validRt.length > 1) {
+            const variance = validRt.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (validRt.length - 1);
+            sdRt = Number(Math.sqrt(variance).toFixed(2));
+          }
+        }
+
+        const commission = nogo.filter(r => r.Responded === 1).length;
+        const omission   = go.filter(r => r.Responded === 0).length;
+
+        return { mean_rt: meanRt, sd_rt: sdRt, commission, omission };
+      }
+
+      return {
+        all: calcSubset(trials),
+        h1:  calcSubset(trials.filter(r => r.Half === 1)),
+        h2:  calcSubset(trials.filter(r => r.Half === 2))
+      };
+    }
+
+    // =========================================================================
+    // موتور اجرای آزمون SART با دقت میلی‌ثانیه‌ای
+    // =========================================================================
+    document.addEventListener("keydown", function (e) {
+      if (!sartActive || !sartState) return;
+      if (e.code === "Space" || e.key === " ") {
+        e.preventDefault();
+        if (e.repeat) return;
+        if (!sartState.awaitingResponse) return;
+
+        const rt = Math.round(performance.now() - sartState.trialStartTime);
+        sartState.responded = true;
+        sartState.rt = rt;
+        sartState.awaitingResponse = false;
+
+        if (sartState.isPractice) {
+          const fb = document.getElementById("sart_feedback");
+          if (sartState.currentDigit === sartState.targetDigit) {
+            fb.style.color = "#F56C6C";
+            fb.textContent = "خطا! برای عدد ۳ نباید کلید بزنید";
+          } else {
+            fb.style.color = "#67C23A";
+            fb.textContent = "درست (" + rt + " میلی‌ثانیه)";
+          }
+        }
+      }
+    });
+
+    function runSartStage(stageId, stageLabel, nTrials, onComplete) {
+      stopAllAudio();
+      if (document.activeElement) document.activeElement.blur();
+      requestSafeFullscreen();
+
+      const overlay = document.getElementById("sart_stage_overlay");
+      const header  = document.getElementById("sart_stage_header");
+      const display = document.getElementById("sart_digit_display");
+      const fb      = document.getElementById("sart_feedback");
+
+      header.textContent = stageLabel;
+      display.textContent = "آماده باشید...";
+      display.style.fontSize = "38px";
+      display.style.color = "#ECEFF4";
+      fb.textContent = "";
+      overlay.style.display = "flex";
+
+      sartActive = true;
+      isMonitoringMainStage = (stageId !== "practice");
+
+      const trials = generateSartSequence(nTrials, TARGET_DIGIT, TARGET_PROB);
+      const results = [];
+      let activeAudio = null;
+
+      if (stageId === "loop") {
+        activeAudio = document.getElementById("audio_loop");
+        if (activeAudio) {
+          activeAudio.volume = PLAYER_VOLUME;
+          activeAudio.muted = false;
+          activeAudio.loop = false;
+          try { activeAudio.currentTime = LOOP_START_SEC; } catch (e) {}
+          loopMonitorInterval = setInterval(() => {
+            if (activeAudio.currentTime >= LOOP_END_SEC || activeAudio.ended) {
+              try { activeAudio.currentTime = LOOP_START_SEC; } catch (e) {}
+              activeAudio.play().catch(() => {});
+            }
+          }, 40);
+        }
+      } else if (stageId === "vocal") {
+        activeAudio = document.getElementById("audio_vocal");
+        if (activeAudio) {
+          activeAudio.volume = PLAYER_VOLUME;
+          activeAudio.muted = false;
+          activeAudio.loop = false;
+          try { activeAudio.currentTime = VOCAL_START_SEC; } catch (e) {}
+        }
+      }
+
+      setTimeout(() => {
+        display.style.fontSize = "120px";
+        if (activeAudio) {
+          activeAudio.volume = PLAYER_VOLUME;
+          activeAudio.play().catch(err => console.warn("Audio warning:", err));
+        }
+
+        const stageStartTime = performance.now();
+        let idx = 0;
+
+        function runNextTrial() {
+          if (!sartActive) return;
+
+          if (idx >= trials.length) {
+            sartActive = false;
+            isMonitoringMainStage = false;
+            stopAllAudio();
+            overlay.style.display = "none";
+            onComplete(results);
+            return;
+          }
+
+          const digit = trials[idx];
+          const trialNum = idx + 1;
+          const halfNum = (trialNum <= Math.floor(trials.length / 2)) ? 1 : 2;
+          const now = performance.now();
+
+          sartState = {
+            trialNum,
+            halfNum,
+            currentDigit: digit,
+            targetDigit: TARGET_DIGIT,
+            isPractice: (stageId === "practice"),
+            trialStartTime: now,
+            awaitingResponse: true,
+            responded: false,
+            rt: null
+          };
+
+          fb.textContent = "";
+          display.style.color = "#ECEFF4";
+          display.textContent = digit;
+
+          hideDigitTimerId = setTimeout(() => {
+            if (sartActive) {
+              display.textContent = "+";
+              display.style.color = "#3B404C";
+            }
+          }, 350);
+
+          const nextExpected = stageStartTime + (idx + 1) * 1000;
+          const delay = Math.max(400, nextExpected - performance.now());
+
+          trialTimerId = setTimeout(() => {
+            if (!sartActive) return;
+            sartState.awaitingResponse = false;
+
+            const isTarget  = (digit === TARGET_DIGIT) ? 1 : 0;
+            const responded = sartState.responded ? 1 : 0;
+
+            let outcome = "Correct_Go";
+            if (isTarget === 1 && responded === 1) outcome = "Commission_Error";
+            else if (isTarget === 1 && responded === 0) outcome = "Correct_NoGo";
+            else if (isTarget === 0 && responded === 0) outcome = "Omission_Error";
+
+            results.push({
+              Participant_ID: participantId,
+              Stage:          stageId,
+              Trial:          trialNum,
+              Half:           halfNum,
+              Digit:          digit,
+              Is_Target:      isTarget,
+              Responded:      responded,
+              RT_ms:          sartState.rt,
+              Outcome:        outcome
+            });
+
+            idx++;
+            runNextTrial();
+          }, delay);
+        }
+
+        runNextTrial();
+      }, 1500);
+    }
+
+    // تایمر استراحت اجباری بین مراحل
+    function startRestCountdown(timerElId, btnElId, readyBtnLabel) {
+      let rem = REST_SECONDS;
+      const timerEl = document.getElementById(timerElId);
+      const btnEl   = document.getElementById(btnElId);
+
+      btnEl.disabled = true;
+      btnEl.textContent = "لطفاً تا پایان " + REST_SECONDS + " ثانیه استراحت صبر کنید...";
+      timerEl.textContent = rem + " ثانیه";
+
+      const iv = setInterval(() => {
+        rem--;
+        if (rem > 0) {
+          timerEl.textContent = rem + " ثانیه";
+        } else {
+          clearInterval(iv);
+          timerEl.textContent = "زمان استراحت تمام شد";
+          btnEl.disabled = false;
+          btnEl.textContent = readyBtnLabel;
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // تبدیل به CSV و دانلود + ارسال خودکار به گوگل شیت
+    // =========================================================================
+    function csvEscape(v) {
+      if (v === null || v === undefined) return "";
+      const s = String(v);
+      if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function arrayToCsv(headers, rows) {
+      const lines = [headers.join(",")];
+      rows.forEach(obj => {
+        lines.push(headers.map(h => csvEscape(obj[h])).join(","));
+      });
+      return "\uFEFF" + lines.join("\n");
+    }
+
+    function downloadCsvFile(filename, csvText) {
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    const SUMMARY_HEADERS = [
+      "Participant_ID", "Timestamp", "Age", "Gender", "Sleep_Hours",
+      "Music_Experience", "Music_Years", "Musical_Ear", "Alertness", "Stress",
+      "Short_Video_Hours", "Vision_Hearing_OK", "Neuro_Med_History",
+      "Audio_Control", "Loop_File", "Vocal_File",
+      "Silence_Mean_RT", "Silence_SD_RT", "Silence_Commission", "Silence_Omission",
+      "Silence_H1_RT", "Silence_H2_RT", "Silence_H1_Comm", "Silence_H2_Comm",
+      "Silence_H1_Omit", "Silence_H2_Omit", "Silence_Fatigue",
+      "Loop_Mean_RT", "Loop_SD_RT", "Loop_Commission", "Loop_Omission",
+      "Loop_H1_RT", "Loop_H2_RT", "Loop_H1_Comm", "Loop_H2_Comm",
+      "Loop_H1_Omit", "Loop_H2_Omit", "Loop_Fatigue",
+      "Vocal_Mean_RT", "Vocal_SD_RT", "Vocal_Commission", "Vocal_Omission",
+      "Vocal_H1_RT", "Vocal_H2_RT", "Vocal_H1_Comm", "Vocal_H2_Comm",
+      "Vocal_H1_Omit", "Vocal_H2_Omit", "Vocal_Fatigue",
+      "Tab_Switches", "Fullscreen_Exits", "Calib_Attempts"
+    ];
+
+    const TRIALS_HEADERS = [
+      "Participant_ID", "Stage", "Trial", "Half", "Digit",
+      "Is_Target", "Responded", "RT_ms", "Outcome"
+    ];
+
+    async function sendDataToGoogleSheet(summaryObj, trialsArr) {
+      const statusBox = document.getElementById("upload_status_box");
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE")) {
+        statusBox.className = "warn-box";
+        statusBox.textContent = "لینک گوگل شیت هنوز در کد قرار داده نشده است. لطفاً فایل‌های CSV زیر را دانلود کنید.";
+        return;
+      }
+
+      const summaryValues = SUMMARY_HEADERS.map(h => summaryObj[h] === null || summaryObj[h] === undefined ? "" : summaryObj[h]);
+      const trialsValues  = trialsArr.map(r => TRIALS_HEADERS.map(h => r[h] === null || r[h] === undefined ? "" : r[h]));
+
+      const payload = {
+        summary_headers: SUMMARY_HEADERS,
+        trials_headers:  TRIALS_HEADERS,
+        summary_row:     summaryValues,
+        trials_rows:     trialsValues
+      };
+
+      const maxRetries = 3;
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        try {
+          statusBox.className = "info-box";
+          statusBox.textContent = attempt === 1
+            ? "در حال ارسال خودکار داده‌ها به سامانه پژوهش... لطفاً صفحه را نبندید."
+            : "تلاش مجدد برای ارسال داده‌ها (تلاش " + attempt + " از " + maxRetries + ")...";
+
+          const res = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (data && data.status === "ok") {
+            statusBox.className = "success-box";
+            statusBox.textContent = "داده‌های شما (جدول خلاصه و هر " + trialsArr.length + " کوشش) با موفقیت و به‌صورت کاملاً ناشناس ثبت شد.";
+            return;
+          }
+          throw new Error("Invalid server response");
+        } catch (err) {
+          console.warn("Upload attempt " + attempt + " failed:", err);
+          if (attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, 1500));
+          }
+        }
+      }
+
+      statusBox.className = "error-box";
+      statusBox.innerHTML = "<b>ارسال خودکار به دلیل اختلال اینترنت انجام نشد.</b> لطفاً حتماً هر دو فایل زیر را دانلود کرده و برای پژوهشگر ارسال کنید تا زحمت شما حفظ شود.";
+    }
+
+    // =========================================================================
+    // رویدادهای دکمه‌ها و شروع برنامه
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      if (isMobileOrTablet()) {
+        showScreen("screen_mobile_block");
+        return;
+      }
+
+      participantId = generateParticipantId();
+      initAudioPreload();
+
+      if (TEST_MODE) {
+        document.getElementById("silence_duration_text").textContent = "مرحله اول به مدت ۱۰ ثانیه (حالت تست) و در سکوت کامل اجرا می‌شود.";
+      }
+
+      // نمایش مقدار عددی اسلایدرها
+      const sliders = [
+        ["q_alertness", "val_alertness"],
+        ["q_stress", "val_stress"],
+        ["fatigue_silence", "val_fatigue_silence"],
+        ["fatigue_loop", "val_fatigue_loop"],
+        ["fatigue_vocal", "val_fatigue_vocal"]
+      ];
+      sliders.forEach(([inputId, spanId]) => {
+        const inp = document.getElementById(inputId);
+        const sp  = document.getElementById(spanId);
+        inp.addEventListener("input", () => { sp.textContent = inp.value; });
+      });
+
+      // صفحه ۱: رضایت‌نامه
+      document.getElementById("btn_consent_next").addEventListener("click", () => {
+        const checked = document.getElementById("consent_check").checked;
+        const txt = normalizeFa(document.getElementById("consent_text").value);
+        const errBox = document.getElementById("consent_error");
+
+        if (!checked || txt !== "رضایت دارم") {
+          errBox.textContent = "برای ادامه، هم تیک رضایت‌نامه را بزنید و هم عبارت «رضایت دارم» را دقیقاً تایپ کنید.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        errBox.classList.add("hidden");
+        showScreen("screen_questionnaire");
+      });
+
+      // صفحه ۲: پرسشنامه اولیه
+      document.getElementById("btn_q_next").addEventListener("click", () => {
+        const age = parseFloat(document.getElementById("q_age").value);
+        const sleep = parseFloat(document.getElementById("q_sleep").value);
+        const shortVideo = parseFloat(document.getElementById("q_short_video").value);
+        const musicExp = document.querySelector('input[name="q_music_exp"]:checked').value;
+        const musicYearsRaw = parseFloat(document.getElementById("q_music_years").value);
+        const errBox = document.getElementById("q_error");
+
+        if (isNaN(age) || isNaN(sleep) || isNaN(shortVideo)) {
+          errBox.textContent = "لطفاً تمام فیلدهای عددی (سن، خواب و ویدیوهای کوتاه) را پر کنید.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        demoData = {
+          Participant_ID:    participantId,
+          Timestamp:         formatTimestamp(new Date()),
+          Age:               age,
+          Gender:            document.querySelector('input[name="q_gender"]:checked').value,
+          Sleep_Hours:       sleep,
+          Music_Experience:  musicExp,
+          Music_Years:       musicExp === "No" ? 0 : (isNaN(musicYearsRaw) ? 0 : musicYearsRaw),
+          Musical_Ear:       document.querySelector('input[name="q_musical_ear"]:checked').value,
+          Alertness:         parseInt(document.getElementById("q_alertness").value, 10),
+          Stress:            parseInt(document.getElementById("q_stress").value, 10),
+          Short_Video_Hours: shortVideo,
+          Vision_Hearing_OK: document.querySelector('input[name="q_vision_hearing"]:checked').value,
+          Neuro_Med_History: document.querySelector('input[name="q_neuro_med"]:checked').value
+        };
+
+        errBox.classList.add("hidden");
+        showScreen("screen_calibration");
+      });
+
+      // صفحه ۳: کالیبراسیون صدا و هدفون
+      document.getElementById("btn_play_calib").addEventListener("click", playCalibrationBeeps);
+
+      document.getElementById("btn_calib_next").addEventListener("click", () => {
+        const errBox = document.getElementById("calib_error");
+        const okChecked = document.getElementById("calib_ok").checked;
+        const selectedAnsEl = document.querySelector('input[name="calib_answer"]:checked');
+        calibAttempts++;
+
+        if (!calibPlayedOnce) {
+          errBox.textContent = "لطفاً ابتدا روی دکمه «پخش صدای تست هدفون و ولوم» کلیک کنید.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (!selectedAnsEl) {
+          errBox.textContent = "لطفاً مشخص کنید چند بار صدای بوق تست را شنیدید.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (parseInt(selectedAnsEl.value, 10) !== expectedBeepCount) {
+          errBox.textContent = "تعداد انتخاب‌شده با صدای پخش‌شده مطابقت نداشت! لطفاً از روشن بودن هدفون و کافی بودن ولوم سیستم مطمئن شوید و دوباره روی «پخش مجدد صدای تست» بزنید.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (!okChecked) {
+          errBox.textContent = "لطفاً تیک تأیید هدفون و ثابت نگه داشتن ولوم را بزنید.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        unlockAudioElements();
+        errBox.classList.add("hidden");
+        showScreen("screen_intro_practice");
+      });
+
+      // صفحه ۴: شروع تمرین
+      document.getElementById("btn_start_practice").addEventListener("click", () => {
+        unlockAudioElements();
+        runSartStage("practice", "مرحله تمرین (۱۵ ثانیه - در سکوت)", PRACTICE_TRIALS, () => {
+          showScreen("screen_intro_silence");
+        });
+      });
+
+      // صفحه ۵: شروع مرحله ۱ (سکوت)
+      document.getElementById("btn_start_silence").addEventListener("click", () => {
+        unlockAudioElements();
+        runSartStage("silence", "مرحله ۱ از ۳: سکوت", STAGE_TRIALS, (res) => {
+          trialsByStage.silence  = res;
+          metricsByStage.silence = computeStageMetrics(res);
+          showScreen("screen_rest_silence");
+          startRestCountdown("timer_silence", "btn_start_loop", "شروع مرحله دوم (لوپ موسیقی بی‌کلام)");
+        });
+      });
+
+      // صفحه ۶: شروع مرحله ۲ (لوپ بی‌کلام)
+      document.getElementById("btn_start_loop").addEventListener("click", () => {
+        fatigueData.silence = parseInt(document.getElementById("fatigue_silence").value, 10);
+        unlockAudioElements();
+        runSartStage("loop", "مرحله ۲ از ۳: لوپ موسیقی بی‌کلام", STAGE_TRIALS, (res) => {
+          trialsByStage.loop  = res;
+          metricsByStage.loop = computeStageMetrics(res);
+          showScreen("screen_rest_loop");
+          startRestCountdown("timer_loop", "btn_start_vocal", "شروع مرحله سوم (موسیقی باکلام پیوسته)");
+        });
+      });
+
+      // صفحه ۷: شروع مرحله ۳ (باکلام پیوسته)
+      document.getElementById("btn_start_vocal").addEventListener("click", () => {
+        fatigueData.loop = parseInt(document.getElementById("fatigue_loop").value, 10);
+        unlockAudioElements();
+        runSartStage("vocal", "مرحله ۳ از ۳: موسیقی باکلام پیوسته", STAGE_TRIALS, (res) => {
+          trialsByStage.vocal  = res;
+          metricsByStage.vocal = computeStageMetrics(res);
+          exitSafeFullscreen();
+          showScreen("screen_post_control");
+          startRestCountdown("timer_vocal", "btn_finish_all", "ثبت نهایی داده‌ها و پایان آزمون");
+        });
+      });
+
+      // صفحه ۸: ثبت نهایی و ارسال
+      document.getElementById("btn_finish_all").addEventListener("click", () => {
+        fatigueData.vocal = parseInt(document.getElementById("fatigue_vocal").value, 10);
+        const audioControl = document.querySelector('input[name="q_audio_control"]:checked').value;
+
+        const ms = metricsByStage.silence;
+        const ml = metricsByStage.loop;
+        const mv = metricsByStage.vocal;
+
+        finalSummaryRow = {
+          Participant_ID:    demoData.Participant_ID,
+          Timestamp:         demoData.Timestamp,
+          Age:               demoData.Age,
+          Gender:            demoData.Gender,
+          Sleep_Hours:       demoData.Sleep_Hours,
+          Music_Experience:  demoData.Music_Experience,
+          Music_Years:       demoData.Music_Years,
+          Musical_Ear:       demoData.Musical_Ear,
+          Alertness:         demoData.Alertness,
+          Stress:            demoData.Stress,
+          Short_Video_Hours: demoData.Short_Video_Hours,
+          Vision_Hearing_OK: demoData.Vision_Hearing_OK,
+          Neuro_Med_History: demoData.Neuro_Med_History,
+          Audio_Control:     audioControl,
+          Loop_File:         LOOP_FILE_LABEL,
+          Vocal_File:        VOCAL_FILE_LABEL,
+
+          Silence_Mean_RT:    ms.all.mean_rt,
+          Silence_SD_RT:      ms.all.sd_rt,
+          Silence_Commission: ms.all.commission,
+          Silence_Omission:   ms.all.omission,
+          Silence_H1_RT:      ms.h1.mean_rt,
+          Silence_H2_RT:      ms.h2.mean_rt,
+          Silence_H1_Comm:    ms.h1.commission,
+          Silence_H2_Comm:    ms.h2.commission,
+          Silence_H1_Omit:    ms.h1.omission,
+          Silence_H2_Omit:    ms.h2.omission,
+          Silence_Fatigue:    fatigueData.silence,
+
+          Loop_Mean_RT:    ml.all.mean_rt,
+          Loop_SD_RT:      ml.all.sd_rt,
+          Loop_Commission: ml.all.commission,
+          Loop_Omission:   ml.all.omission,
+          Loop_H1_RT:      ml.h1.mean_rt,
+          Loop_H2_RT:      ml.h2.mean_rt,
+          Loop_H1_Comm:    ml.h1.commission,
+          Loop_H2_Comm:    ml.h2.commission,
+          Loop_H1_Omit:    ml.h1.omission,
+          Loop_H2_Omit:    ml.h2.omission,
+          Loop_Fatigue:    fatigueData.loop,
+
+          Vocal_Mean_RT:    mv.all.mean_rt,
+          Vocal_SD_RT:      mv.all.sd_rt,
+          Vocal_Commission: mv.all.commission,
+          Vocal_Omission:   mv.all.omission,
+          Vocal_H1_RT:      mv.h1.mean_rt,
+          Vocal_H2_RT:      mv.h2.mean_rt,
+          Vocal_H1_Comm:    mv.h1.commission,
+          Vocal_H2_Comm:    mv.h2.commission,
+          Vocal_H1_Omit:    mv.h1.omission,
+          Vocal_H2_Omit:    mv.h2.omission,
+          Vocal_Fatigue:    fatigueData.vocal,
+
+          Tab_Switches:     tabSwitchesCount,
+          Fullscreen_Exits: fullscreenExitsCount,
+          Calib_Attempts:   calibAttempts
+        };
+
+        finalTrialsRows = [].concat(trialsByStage.silence, trialsByStage.loop, trialsByStage.vocal);
+
+        document.getElementById("final_pid_display").textContent = participantId;
+        showScreen("screen_done");
+
+        sendDataToGoogleSheet(finalSummaryRow, finalTrialsRows);
+      });
+
+      // دکمه‌های دانلود پشتیبان
+      document.getElementById("btn_dl_summary").addEventListener("click", () => {
+        if (!finalSummaryRow) return;
+        const csv = arrayToCsv(SUMMARY_HEADERS, [finalSummaryRow]);
+        downloadCsvFile(participantId + "_summary_data.csv", csv);
+      });
+
+      document.getElementById("btn_dl_trials").addEventListener("click", () => {
+        if (!finalTrialsRows.length) return;
+        const csv = arrayToCsv(TRIALS_HEADERS, finalTrialsRows);
+        downloadCsvFile(participantId + "_trials_data.csv", csv);
+      });
+    });
+  </script>
+</body>
+</html>
