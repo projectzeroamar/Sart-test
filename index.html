@@ -1259,50 +1259,8 @@
         return;
       }
 
-      let userIp = "Unavailable";
-      try {
-        const ipEndpoints = [
-          { url: "https://get.geojs.io/v1/ip.json", key: "ip" },
-          { url: "https://api.db-ip.com/v2/free/self", key: "ipAddress" },
-          { url: "https://ipwho.is/", key: "ip" },
-          { url: "https://api.ip.sb/jsonip", key: "ip" },
-          { url: "https://api.ipify.org?format=json", key: "ip" }
-        ];
-        const fetchOne = ({ url, key }) =>
-          fetch(url).then(r => {
-            if (!r.ok) throw new Error("bad status");
-            return r.json();
-          }).then(d => {
-            if (d && typeof d[key] === "string" && d[key].trim()) return d[key].trim();
-            throw new Error("no ip");
-          });
-
-        userIp = await new Promise((resolve) => {
-          let settled = false;
-          let failed = 0;
-          const timer = setTimeout(() => {
-            if (!settled) { settled = true; resolve("Unavailable"); }
-          }, 5000);
-
-          ipEndpoints.forEach(ep => {
-            fetchOne(ep).then(ip => {
-              if (!settled) {
-                settled = true;
-                clearTimeout(timer);
-                resolve(ip);
-              }
-            }).catch(() => {
-              failed++;
-              if (failed === ipEndpoints.length && !settled) {
-                settled = true;
-                clearTimeout(timer);
-                resolve("Unavailable");
-              }
-            });
-          });
-        });
-      } catch (e) {}
-      summaryObj.IP_Address = userIp;
+      isUploading = true;
+      summaryObj.IP_Address = cachedUserIp;
       summaryObj.Total_Duration_Sec = window.testStartTime ? Math.round((Date.now() - window.testStartTime) / 1000) : "";
       const summaryValues = SUMMARY_HEADERS.map(h => summaryObj[h] === null || summaryObj[h] === undefined ? "" : summaryObj[h]);
       const trialsValues  = trialsArr.map(r => TRIALS_HEADERS.map(h => r[h] === null || r[h] === undefined ? "" : r[h]));
@@ -1317,10 +1275,10 @@
       const maxRetries = 3;
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
-          statusBox.className = "info-box";
-          statusBox.textContent = attempt === 1
-            ? "در حال ارسال خودکار داده‌ها به سامانه پژوهش... لطفاً صفحه را نبندید."
-            : "تلاش مجدد برای ارسال داده‌ها (تلاش " + attempt + " از " + maxRetries + ")...";
+          statusBox.className = "warn-box";
+          statusBox.innerHTML = attempt === 1
+            ? "<b>⏳ در حال ثبت خودکار داده‌ها... لطفاً چند ثانیه صبر کنید و صفحه را نبندید!</b>"
+            : "<b>⏳ تلاش مجدد برای ثبت داده‌ها (تلاش " + attempt + " از " + maxRetries + ")... لطفاً صفحه را نبندید!</b>";
 
           const res = await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
@@ -1331,8 +1289,9 @@
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
           if (data && data.status === "ok") {
+            isUploading = false;
             statusBox.className = "success-box";
-            statusBox.textContent = "داده‌های شما (جدول خلاصه و هر " + trialsArr.length + " کوشش) با موفقیت و به‌صورت کاملاً ناشناس ثبت شد.";
+            statusBox.textContent = "✅ داده‌های شما (جدول خلاصه و هر " + trialsArr.length + " کوشش) با موفقیت و به‌صورت کاملاً ناشناس ثبت شد. اکنون می‌توانید صفحه را ببندید.";
             return;
           }
           throw new Error("Invalid server response");
@@ -1344,6 +1303,7 @@
         }
       }
 
+      isUploading = false;
       statusBox.className = "error-box";
       statusBox.innerHTML = "<b>ارسال خودکار به دلیل اختلال اینترنت انجام نشد.</b> لطفاً حتماً هر دو فایل زیر را دانلود کرده و برای پژوهشگر ارسال کنید تا زحمت شما حفظ شود.";
     }
