@@ -1223,15 +1223,49 @@
       }
 
       let userIp = "Unavailable";
-   try {
-     const ipRes = await Promise.race([
-       fetch("https://api.ipify.org?format=json"),
-       new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 3000))
-     ]);
-     const ipData = await ipRes.json();
-     if (ipData && ipData.ip) userIp = ipData.ip;
-   } catch (e) {}
-   summaryObj.IP_Address = userIp;
+      try {
+        const ipEndpoints = [
+          { url: "https://get.geojs.io/v1/ip.json", key: "ip" },
+          { url: "https://api.db-ip.com/v2/free/self", key: "ipAddress" },
+          { url: "https://ipwho.is/", key: "ip" },
+          { url: "https://api.ip.sb/jsonip", key: "ip" },
+          { url: "https://api.ipify.org?format=json", key: "ip" }
+        ];
+        const fetchOne = ({ url, key }) =>
+          fetch(url).then(r => {
+            if (!r.ok) throw new Error("bad status");
+            return r.json();
+          }).then(d => {
+            if (d && typeof d[key] === "string" && d[key].trim()) return d[key].trim();
+            throw new Error("no ip");
+          });
+
+        userIp = await new Promise((resolve) => {
+          let settled = false;
+          let failed = 0;
+          const timer = setTimeout(() => {
+            if (!settled) { settled = true; resolve("Unavailable"); }
+          }, 5000);
+
+          ipEndpoints.forEach(ep => {
+            fetchOne(ep).then(ip => {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                resolve(ip);
+              }
+            }).catch(() => {
+              failed++;
+              if (failed === ipEndpoints.length && !settled) {
+                settled = true;
+                clearTimeout(timer);
+                resolve("Unavailable");
+              }
+            });
+          });
+        });
+      } catch (e) {}
+      summaryObj.IP_Address = userIp;
       summaryObj.Total_Duration_Sec = window.testStartTime ? Math.round((Date.now() - window.testStartTime) / 1000) : "";
       const summaryValues = SUMMARY_HEADERS.map(h => summaryObj[h] === null || summaryObj[h] === undefined ? "" : summaryObj[h]);
       const trialsValues  = trialsArr.map(r => TRIALS_HEADERS.map(h => r[h] === null || r[h] === undefined ? "" : r[h]));
