@@ -1359,6 +1359,7 @@
 
       participantId = generateParticipantId();
       initAudioPreload();
+      prefetchUserIp();
 
       if (TEST_MODE) {
         document.getElementById("silence_duration_text").textContent = "مرحله اول به مدت ۱۰ ثانیه (حالت تست) و در سکوت کامل اجرا می‌شود.";
