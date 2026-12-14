@@ -659,6 +659,43 @@
     let loopMonitorInterval = null;
     let trialTimerId = null;
     let hideDigitTimerId = null;
+    let cachedUserIp = "Unavailable";
+    let isUploading = false;
+
+    function prefetchUserIp() {
+      const ipEndpoints = [
+        { url: "https://get.geojs.io/v1/ip.json", key: "ip" },
+        { url: "https://api.db-ip.com/v2/free/self", key: "ipAddress" },
+        { url: "https://ipwho.is/", key: "ip" },
+        { url: "https://api.ip.sb/jsonip", key: "ip" },
+        { url: "https://api.ipify.org?format=json", key: "ip" }
+      ];
+      const fetchOne = ({ url, key }) =>
+        fetch(url).then(r => {
+          if (!r.ok) throw new Error("bad status");
+          return r.json();
+        }).then(d => {
+          if (d && typeof d[key] === "string" && d[key].trim()) return d[key].trim();
+          throw new Error("no ip");
+        });
+
+      let settled = false;
+      ipEndpoints.forEach(ep => {
+        fetchOne(ep).then(ip => {
+          if (!settled) {
+            settled = true;
+            cachedUserIp = ip;
+          }
+        }).catch(() => {});
+      });
+    }
+
+    window.addEventListener("beforeunload", (e) => {
+      if (isUploading) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
 
     // =========================================================================
     // توابع کمکی
